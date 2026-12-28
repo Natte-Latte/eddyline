@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eddyline kayak racing</title>
+<meta name="claude:search" content="A pixel-art whitewater kayak racing game set on four Oregon rivers near Portland: the Clackamas, Sandy, North Santiam and Deschutes. Paddle forward, back and sideways through class III and IV rapids, flip and roll back up, and race a field of kayakers while hipsters cheer from the banks.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1020">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="The river"></canvas>
+
+<div id="says"></div>
+<div id="hud" hidden>
+  <div class="panel" id="place"><b id="pos">1ST</b><span><i id="mi">0.00 MI</i><i id="of">OF 8</i></span><div id="bar"><u id="meTick"></u><u id="rvTick"></u></div></div>
+  <div id="tags"><strong id="tag" hidden></strong><em id="joke" hidden></em><em id="note" hidden></em></div>
+  <div id="right"><div class="panel" id="clock"><b>EDDYLINE</b><s></s><b id="time">00:00</b></div><canvas id="map" class="panel" width="84" height="40" aria-hidden="true"></canvas></div>
+  <button id="pause" aria-label="Pause">II</button>
+  <div class="panel" id="stoke"><span><i>STOKE</i><i id="mph">0 MPH</i></span><div class="seg" id="seg"><u></u><u></u><u></u><u></u></div></div>
+  <div class="panel" id="bal"><span><i>BALANCE</i></span><div id="lean"><u></u></div><i id="ahead">FLAT WATER</i></div>
+  <button class="pad" data-k="left" aria-label="Draw left">◀</button><button class="pad" data-k="right" aria-label="Draw right">▶</button>
+  <button class="pad" data-k="back">BACK</button><button class="pad" data-k="fwd">PADDLE</button>
+  <button class="pad" data-k="roll">ROLL</button><button class="pad" data-k="boost">BOOST</button>
+  <div id="meter" hidden><b>UPSIDE DOWN</b><p>Tap ROLL in the green</p><div id="track"><u id="zone"></u><u id="mark"></u></div><div id="air"><u></u></div></div>
+  <div id="big" aria-live="polite"></div>
+</div>
+
+<main id="menu">
+  <header><h1>EDDYLINE</h1><p>Kayak racing near Portland, Oregon</p></header>
+  <div id="cards" tabindex="0" aria-label="Rivers"></div>
+  <nav><button id="prev" aria-label="Previous river">◀</button><button id="go">RACE</button><button id="next" aria-label="Next river">▶</button></nav>
+  <div class="opts"><button id="diff" aria-pressed="false">Mode: Normal</button><button id="snd">Sound: on</button><button id="how">How to play</button></div>
+</main>
+
+<section id="sheet" class="sheet" role="dialog" aria-modal="true" hidden></section>
+
+<script src="rivers.js"></script><script src="boats.js"></script><script src="pix.js"></script><script src="view.js"></script><script src="sound.js"></script><script src="game.js"></script>
+</body>
+</html>
